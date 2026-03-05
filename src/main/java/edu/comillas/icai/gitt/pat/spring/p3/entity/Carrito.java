@@ -2,32 +2,29 @@ package edu.comillas.icai.gitt.pat.spring.p3.entity;
 
 import jakarta.persistence.*;
 
+// Uso @Entity pq esta clase se mapea con una tabla de la BBDD
 @Entity
 public class Carrito {
 
-    //Creo el atributo primario.
+    // El @Id es para la PK y con IDENTITY dejamos que la BBDD gestione el numero
     @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
     public Long id;
 
-    //Los demás atributos, en columnas.
+    // Con @Column(nullable = false) nos aseguramos de que el campo no sea nulo en la tabla
 
-    //idUsuario
     @Column(nullable = false, unique = true)
     public String idUsuaio;
 
-    //idCarrito
     @Column(nullable = false, unique = true)
     public String idCarrito;
 
-    //idCarrito
     @Column(nullable = false, unique = true)
     public String idUsuario;
 
-    //correoUsuario
     @Column(nullable = false)
     public String correoUsuario;
 
-    //totalPrecio
+    // Como es un double, se guarda tal cual como valor numerico en la columna
     @Column(nullable = false)
     public double totalPrecio;
 

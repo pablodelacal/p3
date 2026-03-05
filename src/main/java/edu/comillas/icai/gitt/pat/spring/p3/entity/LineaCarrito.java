@@ -4,29 +4,29 @@ import jakarta.persistence.*;
 import org.hibernate.annotations.OnDelete;
 import org.hibernate.annotations.OnDeleteAction;
 
+// Otra vez @Entity pq es una tabla de persistencia
 @Entity
 public class LineaCarrito {
 
-    //Creo el atributo primario.
     @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
     public Long id;
 
-    //Los demás atributos, en columnas.
-    //idArticulo
     @Column(nullable = false, unique = true)
     public String idArticulo;
 
-    //precioUnitario
     @Column(nullable = false)
     public double precioUnitario;
 
-    //unidades
     @Column(nullable = false)
     public long unidades;
 
-    //costeLinea
     @Column(nullable = false)
     public double costeLinea;
 
-    @ManyToOne @OnDelete(action = OnDeleteAction.CASCADE) public Carrito carrito;
+    // Aqui usamos @ManyToOne pq muchas lineas pueden pertenecer a un mismo carrito
+    // Metemos OnDelete CASCADE para que si borro el carrito, se borren sus lineas solas
+    // y no se quede basura en la BBDD
+    @ManyToOne
+    @OnDelete(action = OnDeleteAction.CASCADE)
+    public Carrito carrito;
 }

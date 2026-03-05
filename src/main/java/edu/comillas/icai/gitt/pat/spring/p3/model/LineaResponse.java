@@ -2,7 +2,7 @@ package edu.comillas.icai.gitt.pat.spring.p3.model;
 
 import edu.comillas.icai.gitt.pat.spring.p3.entity.LineaCarrito;
 
-//Record para enviar la información de una línea al cliente.
+// Uso un record pq para devolver datos de la API es lo más simple
 public record LineaResponse(
         Long id,
         String idArticulo,
@@ -10,12 +10,13 @@ public record LineaResponse(
         double costeLinea
 ) {
 
+    // Método estático para pasar de la Entidad de la BBDD al modelo de respuesta (JSON)
     public static LineaResponse fromLineaCarrito(LineaCarrito linea) {
         return new LineaResponse(
-                linea.id,           // ID interno para operaciones DELETE
-                linea.idArticulo,   // Nombre/ID del artículo
-                linea.unidades,     // Cantidad comprada
-                linea.costeLinea    // Total de la línea ya calculado
+                linea.id,           // El ID de la tabla para poder borrar la linea luego por su ruta
+                linea.idArticulo,
+                linea.unidades,
+                linea.costeLinea    // Este ya viene calculado del servicio, el cliente solo lo lee
         );
     }
 }
